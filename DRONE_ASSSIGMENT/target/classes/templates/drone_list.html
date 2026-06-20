@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Drone Fleet Management</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Drone Fleet Management</h1>
+
+    <!-- Search -->
+
+    <form action="/search" method="get">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search by ID, Name or Location">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <br>
+
+    <!-- Filter -->
+
+    <form action="/filter" method="get">
+
+        <select name="status">
+
+            <option value="Flying">
+                Flying
+            </option>
+
+            <option value="Idle">
+                Idle
+            </option>
+
+            <option value="Charging">
+                Charging
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Filter
+        </button>
+
+    </form>
+
+    <br>
+
+    <!-- Sorting -->
+
+    <a href="/sort/high">
+        <button>
+            Battery High To Low
+        </button>
+    </a>
+
+    <a href="/sort/low">
+        <button>
+            Battery Low To High
+        </button>
+    </a>
+
+    <br><br>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>Drone ID</th>
+            <th>Name</th>
+            <th>Battery</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Details</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="drone : ${drones}">
+
+            <td th:text="${drone.droneId}"></td>
+
+            <td th:text="${drone.droneName}"></td>
+
+            <td>
+
+                <div class="battery-bar">
+
+                    <div class="battery-fill"
+                         th:style="'width:' + ${drone.battery} + '%'">
+
+                    </div>
+
+                </div>
+
+                <span th:text="${drone.battery + '%'}"></span>
+
+            </td>
+
+            <td th:text="${drone.status}"></td>
+
+            <td th:text="${drone.location}"></td>
+
+            <td>
+
+                <a th:href="@{/drone/{id}(id=${drone.droneId})}">
+                    View
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <a href="/">
+        <button>Reset</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

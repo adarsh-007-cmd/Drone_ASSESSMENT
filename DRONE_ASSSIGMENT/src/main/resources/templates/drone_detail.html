@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Drone detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+
+<h2>Drone Details</h2>
+
+<p>ID: <span th:text="${drone.droneId}"></span></p>
+<p>Name: <span th:text="${drone.droneName}"></span></p>
+<p>Battery: <span th:text="${drone.battery}"></span>%</p>
+<p>Status: <span th:text="${drone.status}"></span></p>
+<p>Location: <span th:text="${drone.location}"></span></p>
+<p>Altitude: <span th:text="${drone.altitude}"></span> m</p>
+<p>Speed: <span th:text="${drone.speed}"></span> km/h</p>
+<p>Last Updated:
+   <span th:text="${drone.lastUpdated}"></span>
+</p>
+
+<br>
+
+    <a href="/">
+        <button>Back To List</button>
+    </a>
+
+
+</body>
+</html>
